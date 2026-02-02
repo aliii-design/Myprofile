@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Aliii | Luxury Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-clr: #00d2ff;
+            --accent-clr: #9d50bb;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f0c29;
+            background: radial-gradient(circle at top right, #24243e, #302b63, #0f0c29);
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-clr);
+            filter: blur(150px);
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            width: 360px;
+            padding: 40px 30px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: float 5s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.02); }
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+        }
+
+        .profile-img-container::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, var(--primary-clr), var(--accent-clr), #ff00c8, var(--primary-clr));
+            background-size: 400%;
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 6s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { background-position: 0% 50%; transform: rotate(0deg); }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid #0f0c29;
+            object-fit: cover;
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(to bottom, #fff 30%, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .welcome-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 35px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            display: flex;
+            flex-direction: row; 
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+            border-color: var(--primary-clr);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .icon-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+        }
+
+        .username {
+            font-size: 10px;
+            color: var(--primary-clr);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgba(0, 210, 255, 0.15);
+            padding: 5px 12px;
+            border-radius: 10px;
+            letter-spacing: 0.5px;
+            direction: ltr; 
+        }
+
+        .fa-facebook { color: #1877F2; text-shadow: 0 0 10px rgba(24, 119, 242, 0.5); }
+        .fa-instagram { color: #E4405F; text-shadow: 0 0 10px rgba(228, 64, 95, 0.5); }
+        .fa-snapchat { color: #FFFC00; text-shadow: 0 0 10px rgba(255, 252, 0, 0.5); }
+        .fa-tiktok { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+        }
+
+        #music-btn {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #music-btn:hover { border-color: var(--primary-clr); background: rgba(0, 210, 255, 0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-img-container">
+            <img src="me.jpg" alt="Aliii" class="profile-img">
+        </div>
+        
+        <div class="name">Aliii ♾️</div>
+        <div class="welcome-text">WELCOME TO MY PROFILE💋</div>
+        
+        <div class="links-container">
+            <a href="https://www.facebook.com/share/188dNXN12Q/?mibextid=wwXIfr" target="_blank" class="link-btn">
+                <div class="icon-text">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <span class="username">Ali NeMo</span>
+            </a>
+
+            <a href="https://www.instagram.com/nim0.13" target="_blank" class="link-btn">
+                <div class="icon-text">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <span class="username">nim0.13</span>
+            </a>
+            
+            <a href="https://www.snapchat.com/add/nim0.13" target="_blank" class="link-btn">
+                <div class="icon-text">
+                    <i class="fab fa-snapchat"></i>
+                    <span>Snapchat</span>
+                </div>
+                <span class="username">nim0.13</span>
+            </a>
+            
+            <a href="https://www.tiktok.com/@nim0.13" target="_blank" class="link-btn">
+                <div class="icon-text">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+                <span class="username">nim0.13</span>
+            </a>
+        </div>
+
+        <button id="music-btn">
+            <i class="fas fa-play" id="icon"></i>
+            <span id="text">Play Music</span>
+        </button>
+
+        <div class="footer">CRAFTED BY Aliii•2026</div>
+    </div>
+
+    <audio id="audio" loop src="https://files.catbox.moe/60i61u.mov"></audio>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const btn = document.getElementById('music-btn');
+        const icon = document.getElementById('icon');
+        const txt = document.getElementById('text');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'fas fa-pause';
+                txt.innerText = 'Pause Music';
+            } else {
+                audio.pause();
+                icon.className = 'fas fa-play';
+                txt.innerText = 'Play Music';
+            }
+        }
+
+        btn.onclick = toggleMusic;
+
+        // بۆ ئایفۆن: لەگەڵ یەکەم کلیک لە شاشە لێدەدات
+        document.body.onclick = () => {
+            if (audio.paused) toggleMusic();
+        };
+    </script>
+
+</body>
+</html>
